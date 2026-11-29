@@ -11,8 +11,16 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Literava full navigation test between all 4 tabs and reader',
+  testWidgets('Literava full navigation test between tabs and reading screen',
       (WidgetTester tester) async {
+    // Set viewport tinggi agar muat di test runner
+    tester.view.physicalSize = const Size(1080, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
     final storageService = StorageService();
     await storageService.init();
 
@@ -29,43 +37,37 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 300));
 
-    // 1. Verify Lobi Tab content
-    expect(find.text('Literava Publica'), findsOneWidget);
-    expect(find.text('TIKET MASUK & KARTU PENJELAJAH'), findsOneWidget);
+    // 1. Verify Katalog Tab
+    expect(find.text('LITERAVA'), findsOneWidget);
 
-    // 2. Navigate to Kurasi Tab
-    await tester.tap(find.text('KURASI'));
+    // 2. Navigate to Favorit Tab
+    await tester.tap(find.text('Favorit'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Buku Favorit'), findsOneWidget);
+
+    // 3. Navigate to Tentang Tab
+    await tester.tap(find.text('Tentang'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Profil & Tentang'), findsOneWidget);
+    expect(find.text('Proyek Pemrograman Mobile'), findsOneWidget);
+
+    // 4. Return to Katalog Tab
+    await tester.tap(find.text('Katalog'));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('ATRIUM KURASI'), findsOneWidget);
-    expect(find.text('Katalog Kartu Lorong'), findsOneWidget);
-    expect(find.text('Masuki Lorong'), findsOneWidget);
+    // 5. Tap first book to open Detail Screen
+    final firstBookFinder = find.text('The Adventures of Sherlock Holmes');
+    expect(firstBookFinder, findsOneWidget);
+    await tester.tap(firstBookFinder);
+    await tester.pumpAndSettle();
 
-    // 3. Navigate to Lorong Rak Tab
-    await tester.tap(find.text('LORONG RAK'));
-    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Detail Buku'), findsOneWidget);
+    expect(find.text('BACA BUKU SEKARANG'), findsOneWidget);
 
-    expect(find.text('Tingkat Atas: Naskah Stoikisme & Etika Romawi'), findsOneWidget);
-    expect(find.text('Ambil & Bawa ke Meja Baca'), findsOneWidget);
+    // 6. Tap Baca Buku Sekarang to open Reading Screen
+    await tester.tap(find.text('BACA BUKU SEKARANG'));
+    await tester.pumpAndSettle();
 
-    // 4. Navigate to Meja Baca Tab
-    await tester.tap(find.text('MEJA BACA'));
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(find.text('MEJA BACA NO. 12'), findsOneWidget);
-    expect(find.text('Baca di Tempat'), findsOneWidget);
-    expect(find.text('Unduh Arsip PDF'), findsOneWidget);
-    expect(find.text('Spesifikasi Arsip Fisik & Digital'), findsOneWidget);
-
-    // 5. Open Reader View via ensureVisible
-    final readBtnFinder = find.text('Mulai Membaca Sekarang');
-    await tester.ensureVisible(readBtnFinder);
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(readBtnFinder);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-
-    expect(find.text('Taman Eden'), findsOneWidget);
-    expect(find.byIcon(Icons.format_size), findsOneWidget);
+    expect(find.text('A Scandal in Bohemia'), findsOneWidget);
   });
 }

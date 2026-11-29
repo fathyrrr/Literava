@@ -6,7 +6,7 @@ import 'package:literava/providers/library_provider.dart';
 import 'package:literava/services/storage_service.dart';
 
 void main() {
-  testWidgets('Literava smoke test - app launches and renders Lobi',
+  testWidgets('Literava smoke test - app launches and renders Katalog',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
@@ -23,12 +23,12 @@ void main() {
       ),
     );
 
-    // Pump a frame (avoiding pumpAndSettle due to ambient pulse animation)
     await tester.pump(const Duration(milliseconds: 300));
 
-    // Verify header and title
-    expect(find.text('Literava'), findsOneWidget);
-    expect(find.text('LOBI'), findsWidgets);
-    expect(find.text('Mulai Menjelajah Lorong Buku'), findsOneWidget);
+    // Verify app title and navigation items
+    expect(find.text('LITERAVA'), findsOneWidget);
+    expect(find.text('Katalog'), findsOneWidget);
+    expect(find.text('Favorit'), findsOneWidget);
+    expect(find.text('Tentang'), findsOneWidget);
   });
 }

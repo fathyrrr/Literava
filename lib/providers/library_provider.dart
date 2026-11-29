@@ -1,225 +1,86 @@
 import 'package:flutter/material.dart';
 import '../models/book.dart';
-import '../models/genre_lane.dart';
-import '../models/book_note.dart';
-import '../models/book_highlight.dart';
 import '../services/library_service.dart';
 import '../services/storage_service.dart';
 
 class LibraryProvider extends ChangeNotifier {
   final StorageService _storageService;
 
-  int _currentNavIndex = 0;
-  String _selectedLaneId = 'lane_2';
-  String _selectedMood = 'all';
-  late Book _activeBook;
-  bool _isSpineView = true;
-  bool _isLampActive = true;
-  bool _isQuietMode = true;
-  bool _isPlayingAmbientAudio = false;
-  String _ambientAudioType = 'Gesekan Kertas & Bisikan Puisi';
-  Set<String> _bookmarkedBookIds = {};
-  List<BookNote> _notes = [];
-  List<BookHighlight> _highlights = [];
+  int _currentIndex = 0;
+  String _selectedCategory = 'Semua';
+  String _searchQuery = '';
+  Set<String> _favoriteIds = {};
+  double _fontSize = 16.0;
 
   LibraryProvider(this._storageService) {
-    _activeBook = LibraryService.defaultBook;
-    _loadFromStorage();
-  }
-
-  void _loadFromStorage() {
-    _bookmarkedBookIds = _storageService.getBookmarks().toSet();
-    _notes = _storageService.getNotes();
-    _highlights = _storageService.getHighlights();
-    _isLampActive = _storageService.getLampState();
-    _isQuietMode = _storageService.getQuietMode();
-    _selectedLaneId = _storageService.getSelectedLane();
-    notifyListeners();
+    _favoriteIds = _storageService.getFavorites().toSet();
+    _fontSize = _storageService.getFontSize();
   }
 
   // Getters
-  int get currentNavIndex => _currentNavIndex;
-  String get selectedLaneId => _selectedLaneId;
-  String get selectedMood => _selectedMood;
-  Book get activeBook => _activeBook;
-  bool get isSpineView => _isSpineView;
-  bool get isLampActive => _isLampActive;
-  bool get isQuietMode => _isQuietMode;
-  bool get isPlayingAmbientAudio => _isPlayingAmbientAudio;
-  String get ambientAudioType => _ambientAudioType;
-  List<BookNote> get notes => _notes;
-  List<BookHighlight> get highlights => _highlights;
-  List<GenreLane> get allLanes => LibraryService.lanes;
+  int get currentIndex => _currentIndex;
+  String get selectedCategory => _selectedCategory;
+  String get searchQuery => _searchQuery;
+  double get fontSize => _fontSize;
   List<Book> get allBooks => LibraryService.books;
 
-  GenreLane get currentLane => LibraryService.lanes.firstWhere(
-        (lane) => lane.id == _selectedLaneId,
-        orElse: () => LibraryService.lanes[1],
-      );
-
-  List<GenreLane> get filteredLanes {
-    if (_selectedMood == 'all') return LibraryService.lanes;
-    return LibraryService.lanes
-        .where((lane) => lane.moodTags.contains(_selectedMood))
-        .toList();
-  }
-
-  // Navigation
-  void setNavIndex(int index) {
-    if (_currentNavIndex != index) {
-      _currentNavIndex = index;
-      notifyListeners();
-    }
-  }
-
-  // Selection
-  void selectLane(String laneId, {bool navigateToShelf = false}) {
-    _selectedLaneId = laneId;
-    _storageService.setSelectedLane(laneId);
-    if (navigateToShelf) {
-      _currentNavIndex = 2; // Jump to Lorong Rak tab
-    }
-    notifyListeners();
-  }
-
-  void selectMood(String mood) {
-    _selectedMood = mood;
-    notifyListeners();
-  }
-
-  void selectBook(Book book, {bool navigateToDesk = false}) {
-    _activeBook = book;
-    if (navigateToDesk) {
-      _currentNavIndex = 3; // Jump to Meja Baca tab
-    }
-    notifyListeners();
-  }
-
-  void toggleSpineView(bool spineView) {
-    _isSpineView = spineView;
-    notifyListeners();
-  }
-
-  // Lamp Toggle
-  void toggleLamp() {
-    _isLampActive = !_isLampActive;
-    _storageService.setLampState(_isLampActive);
-    notifyListeners();
-  }
-
-  // Bookmarks
-  bool isBookmarked(String bookId) {
-    return _bookmarkedBookIds.contains(bookId);
-  }
-
-  void toggleBookmark(String bookId) {
-    if (_bookmarkedBookIds.contains(bookId)) {
-      _bookmarkedBookIds.remove(bookId);
-    } else {
-      _bookmarkedBookIds.add(bookId);
-    }
-    _storageService.setBookmarks(_bookmarkedBookIds.toList());
-    notifyListeners();
-  }
-
-  // Notes
-  List<BookNote> getNotesForBook(String bookId) {
-    return _notes.where((n) => n.bookId == bookId).toList();
-  }
-
-  void addNote(String bookId, String bookTitle, String content, int pageNumber) {
-    final newNote = BookNote(
-      id: 'note_${DateTime.now().millisecondsSinceEpoch}',
-      bookId: bookId,
-      bookTitle: bookTitle,
-      content: content,
-      pageNumber: pageNumber,
-      createdAt: DateTime.now(),
-    );
-    _notes.insert(0, newNote);
-    _storageService.saveNotes(_notes);
-    notifyListeners();
-  }
-
-  void deleteNote(String noteId) {
-    _notes.removeWhere((n) => n.id == noteId);
-    _storageService.saveNotes(_notes);
-    notifyListeners();
-  }
-
-  // Highlights
-  List<BookHighlight> getHighlightsForBook(String bookId) {
-    return _highlights.where((h) => h.bookId == bookId).toList();
-  }
-
-  void addHighlight({
-    required String bookId,
-    required String chapterId,
-    required String text,
-    String note = '',
-    required int colorHex,
-    bool alsoAddToNotes = true,
-    String bookTitle = '',
-    int pageNumber = 1,
-  }) {
-    final newHighlight = BookHighlight(
-      id: 'hl_${DateTime.now().millisecondsSinceEpoch}',
-      bookId: bookId,
-      chapterId: chapterId,
-      text: text,
-      note: note,
-      colorHex: colorHex,
-      createdAt: DateTime.now(),
-    );
-    _highlights.insert(0, newHighlight);
-    _storageService.saveHighlights(_highlights);
-
-    if (alsoAddToNotes) {
-      addNote(
-        bookId,
-        bookTitle.isNotEmpty ? bookTitle : _activeBook.title,
-        note.isNotEmpty ? '“$text”\n\nCatatan: $note' : '“$text”',
-        pageNumber,
-      );
-    } else {
-      notifyListeners();
-    }
-  }
-
-  void deleteHighlight(String highlightId) {
-    _highlights.removeWhere((h) => h.id == highlightId);
-    _storageService.saveHighlights(_highlights);
-    notifyListeners();
-  }
-
-  // Ambient Audio
-  void toggleAmbientAudio() {
-    _isPlayingAmbientAudio = !_isPlayingAmbientAudio;
-    notifyListeners();
-  }
-
-  void setAmbientAudioType(String type) {
-    _ambientAudioType = type;
-    notifyListeners();
-  }
-
-  // Quiet Mode Protocol
-  void toggleQuietMode() {
-    _isQuietMode = !_isQuietMode;
-    _storageService.setQuietMode(_isQuietMode);
-    notifyListeners();
-  }
-
-  // Search
-  List<Book> searchBooks(String query) {
-    if (query.trim().isEmpty) return allBooks;
-    final q = query.toLowerCase();
+  // Filter buku berdasarkan kategori dan teks pencarian
+  List<Book> get filteredBooks {
     return allBooks.where((book) {
-      return book.title.toLowerCase().contains(q) ||
-          book.author.toLowerCase().contains(q) ||
-          book.category.toLowerCase().contains(q) ||
-          book.callNumber.toLowerCase().contains(q) ||
-          book.deweyCode.toLowerCase().contains(q);
+      final matchesCategory = _selectedCategory == 'Semua' ||
+          book.category.toLowerCase().contains(_selectedCategory.toLowerCase());
+      final matchesQuery = _searchQuery.isEmpty ||
+          book.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          book.author.toLowerCase().contains(_searchQuery.toLowerCase());
+      return matchesCategory && matchesQuery;
     }).toList();
   }
+
+  // Mengambil buku yang ditandai favorit
+  List<Book> get favoriteBooks {
+    return allBooks.where((book) => _favoriteIds.contains(book.id)).toList();
+  }
+
+  bool isFavorite(String bookId) {
+    return _favoriteIds.contains(bookId);
+  }
+
+  // Fungsi navigasi tab bar
+  void setNavIndex(int index) {
+    _currentIndex = index;
+    notifyListeners();
+  }
+
+  // Fungsi filter kategori
+  void setCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
+
+  // Fungsi pencarian
+  void setSearchQuery(String query) {
+    _searchQuery = query;
+    notifyListeners();
+  }
+
+  // Menambah / menghapus favorit
+  void toggleFavorite(String bookId) {
+    if (_favoriteIds.contains(bookId)) {
+      _favoriteIds.remove(bookId);
+    } else {
+      _favoriteIds.add(bookId);
+    }
+    _storageService.setFavorites(_favoriteIds.toList());
+    notifyListeners();
+  }
+
+  // Mengatur ukuran font membaca
+  void setFontSize(double size) {
+    _fontSize = size.clamp(13.0, 26.0);
+    _storageService.setFontSize(_fontSize);
+    notifyListeners();
+  }
+
+  void increaseFontSize() => setFontSize(_fontSize + 1.5);
+  void decreaseFontSize() => setFontSize(_fontSize - 1.5);
 }
