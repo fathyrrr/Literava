@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/library_provider.dart';
-import 'screens/main_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/storage_service.dart';
 
 void main() async {
@@ -37,7 +37,9 @@ void main() async {
 }
 
 class LiteravaApp extends StatelessWidget {
-  const LiteravaApp({super.key});
+  final Widget? home;
+
+  const LiteravaApp({super.key, this.home});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class LiteravaApp extends StatelessWidget {
       title: 'Literava',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const MainScreen(),
+      home: home ?? const SplashScreen(),
     );
   }
 }

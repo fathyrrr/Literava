@@ -37,26 +37,53 @@ class CatalogScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
                           children: [
-                            Text(
-                              'LITERAVA',
-                              style: GoogleFonts.cinzel(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 2.0,
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
                                 color: AppColors.primary,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x228D5B4C),
+                                    blurRadius: 8,
+                                    offset: Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: const Center(
+                                child: Icon(
+                                  Icons.auto_stories,
+                                  color: Colors.white,
+                                  size: 24,
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'Perpustakaan Digital Sederhana',
-                              style: GoogleFonts.ebGaramond(
-                                fontSize: 15,
-                                fontStyle: FontStyle.italic,
-                                color: AppColors.onSurfaceVariant,
-                              ),
+                            const SizedBox(width: 12),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'LITERAVA',
+                                  style: GoogleFonts.cinzel(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 2.0,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Perpustakaan Digital Sederhana',
+                                  style: GoogleFonts.ebGaramond(
+                                    fontSize: 14,
+                                    fontStyle: FontStyle.italic,
+                                    color: AppColors.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),

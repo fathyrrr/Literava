@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:literava/main.dart';
 import 'package:literava/providers/library_provider.dart';
+import 'package:literava/screens/main_screen.dart';
 import 'package:literava/services/storage_service.dart';
 
 void main() {
@@ -31,7 +32,7 @@ void main() {
             create: (_) => LibraryProvider(storageService),
           ),
         ],
-        child: const LiteravaApp(),
+        child: const LiteravaApp(home: MainScreen()),
       ),
     );
 
@@ -48,7 +49,7 @@ void main() {
     // 3. Navigate to Tentang Tab
     await tester.tap(find.text('Tentang'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Profil & Tentang'), findsOneWidget);
+    expect(find.text('Tentang Aplikasi'), findsOneWidget);
     expect(find.text('Proyek Pemrograman Mobile'), findsOneWidget);
 
     // 4. Return to Katalog Tab

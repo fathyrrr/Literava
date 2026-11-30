@@ -13,7 +13,7 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: AppColors.surfaceContainerLow,
         elevation: 0,
         title: Text(
-          'Profil & Tentang',
+          'Tentang Aplikasi',
           style: GoogleFonts.ebGaramond(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -22,41 +22,131 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Kartu Profil Mahasiswa
+            // 1. App Hero Card with Signature Emblem
+            Center(
+              child: Column(
+                children: [
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x338D5B4C),
+                          blurRadius: 16,
+                          offset: Offset(0, 6),
+                        ),
+                      ],
+                      border: Border.all(
+                        color: const Color(0x33D8D0C8),
+                        width: 1.5,
+                      ),
+                    ),
+                    child: const Center(
+                      child: Icon(
+                        Icons.auto_stories,
+                        size: 38,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'LITERAVA',
+                    style: GoogleFonts.cinzel(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 3.0,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Perpustakaan Digital Sederhana • Versi 1.0.0',
+                    style: GoogleFonts.manrope(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.secondary,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      'Aplikasi katalog dan pembaca buku offline yang dirancang untuk memberikan pengalaman membaca literatur klasik dunia dengan nuansa kertas hangat yang ramah mata tanpa distraksi.',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.ebGaramond(
+                        fontSize: 15,
+                        fontStyle: FontStyle.italic,
+                        color: AppColors.onSurfaceVariant,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // 2. Kartu Pengembang Mahasiswa
+            Text(
+              'PENGEMBANG APLIKASI',
+              style: GoogleFonts.cinzel(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: const Color(0x33D8D0C8)),
                 boxShadow: const [
                   BoxShadow(
                     color: Color(0x08000000),
-                    blurRadius: 10,
-                    offset: Offset(0, 3),
+                    blurRadius: 8,
+                    offset: Offset(0, 2),
                   ),
                 ],
               ),
               child: Row(
                 children: [
                   CircleAvatar(
-                    radius: 32,
-                    backgroundColor: AppColors.primaryContainer,
-                    child: const Icon(
-                      Icons.person,
-                      size: 36,
-                      color: AppColors.primary,
+                    radius: 28,
+                    backgroundColor: AppColors.primary,
+                    child: Text(
+                      'MF',
+                      style: GoogleFonts.cinzel(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Text(
+                          'Muhamad Fathir',
+                          style: GoogleFonts.ebGaramond(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
                         Text(
                           'Proyek Pemrograman Mobile',
                           style: GoogleFonts.manrope(
@@ -67,18 +157,9 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Literava Library',
-                          style: GoogleFonts.ebGaramond(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.onSurface,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Aplikasi Katalog & Pembaca Buku Offline',
+                          'Aplikasi Tugas Akhir / Proyek Semester',
                           style: GoogleFonts.manrope(
-                            fontSize: 12,
+                            fontSize: 11,
                             color: AppColors.onSurfaceVariant,
                           ),
                         ),
@@ -90,56 +171,70 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Fitur-fitur Aplikasi
+            // 3. Fitur Utama Aplikasi
             Text(
-              'FITUR & STRUKTUR PEMROGRAMAN',
+              'FITUR UTAMA APLIKASI',
               style: GoogleFonts.cinzel(
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
                 color: AppColors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             _FeatureTile(
-              icon: Icons.data_object,
-              title: 'Pemodelan Data OOP (Class & Properties)',
-              subtitle: 'Model Book dan BookChapter terstruktur rapi dengan tipe data Dart standar.',
+              icon: Icons.library_books_rounded,
+              title: '16 Koleksi Karya Agung Dunia',
+              subtitle: 'Memuat buku klasik legendaris dari Alexandre Dumas, Friedrich Nietzsche, Arthur Conan Doyle, dll.',
             ),
             _FeatureTile(
-              icon: Icons.grid_view,
-              title: 'Tampilan Grid & Card Responsif',
-              subtitle: 'Menampilkan 16 buku klasik dengan GridView.builder dan gambar sampul lokal.',
+              icon: Icons.wifi_off_rounded,
+              title: '100% Akses Penuh Offline',
+              subtitle: 'Seluruh koleksi 16 buku dan puluhan bab tersimpan secara lokal tanpa membutuhkan kuota internet.',
             ),
             _FeatureTile(
-              icon: Icons.search,
-              title: 'Pencarian & Filter Kategori Dinamis',
-              subtitle: 'Filter kata kunci dan kategori langsung menggunakan method collection .where().',
+              icon: Icons.menu_book_rounded,
+              title: 'Sanctum Reader & Eye-Care',
+              subtitle: 'Mode membaca dengan latar belakang kertas hangat (Warm Paper) dan kontrol ukuran font teks (A- / A+).',
             ),
             _FeatureTile(
-              icon: Icons.navigation,
-              title: 'Navigasi Antar Halaman Standar',
-              subtitle: 'Menggunakan BottomNavigationBar dan Navigator.push (MaterialPageRoute).',
+              icon: Icons.favorite_rounded,
+              title: 'Rak Favorit Pribadi',
+              subtitle: 'Tandai buku kesukaanmu dan simpan ke daftar favorit dengan penyimpanan lokal yang persisten.',
             ),
-            _FeatureTile(
-              icon: Icons.save,
-              title: 'Penyimpanan Lokal (SharedPreferences)',
-              subtitle: 'Menyimpan daftar buku favorit dan preferensi ukuran font secara offline.',
-            ),
-            _FeatureTile(
-              icon: Icons.format_size,
-              title: 'Pengatur Ukuran Font Membaca',
-              subtitle: 'Fitur aksesibilitas ukuran font teks buku (A- / A+) dengan state management.',
-            ),
-
             const SizedBox(height: 24),
 
-            // Versi Aplikasi
+            // 4. Pilar Teknologi & Dependensi
+            Text(
+              'TEKNOLOGI & DEPENDENSI',
+              style: GoogleFonts.cinzel(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: const [
+                _TechChip(label: 'Flutter 3.x'),
+                _TechChip(label: 'Dart Language'),
+                _TechChip(label: 'Provider (State Management)'),
+                _TechChip(label: 'SharedPreferences'),
+                _TechChip(label: 'Google Fonts'),
+                _TechChip(label: 'Material Design 3'),
+              ],
+            ),
+            const SizedBox(height: 28),
+
+            // 5. Footer Akademik
             Center(
               child: Column(
                 children: [
                   Text(
-                    'Literava v1.0 — Versi Tugas Mahasiswa',
+                    'Literava v1.0.0 — Dibuat untuk Evaluasi Mata Kuliah',
                     style: GoogleFonts.manrope(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -148,12 +243,13 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Dibuat dengan Flutter & Dart',
+                    '© 2026 Hak Cipta Dilindungi',
                     style: GoogleFonts.manrope(
                       fontSize: 11,
                       color: Colors.grey,
                     ),
                   ),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
@@ -182,7 +278,7 @@ class _FeatureTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0x22D8D0C8)),
       ),
       child: Row(
@@ -192,7 +288,7 @@ class _FeatureTile extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: AppColors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, size: 20, color: AppColors.primary),
           ),
@@ -215,13 +311,39 @@ class _FeatureTile extends StatelessWidget {
                   style: GoogleFonts.manrope(
                     fontSize: 11,
                     color: AppColors.onSurfaceVariant,
-                    height: 1.3,
+                    height: 1.35,
                   ),
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _TechChip extends StatelessWidget {
+  final String label;
+
+  const _TechChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0x33D8D0C8)),
+      ),
+      child: Text(
+        label,
+        style: GoogleFonts.manrope(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: AppColors.primary,
+        ),
       ),
     );
   }
