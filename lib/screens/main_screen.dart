@@ -5,7 +5,7 @@ import '../core/theme/app_colors.dart';
 import '../providers/library_provider.dart';
 import 'catalog_screen.dart';
 import 'favorite_screen.dart';
-import 'profile_screen.dart';
+import 'shelf_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -13,7 +13,7 @@ class MainScreen extends StatelessWidget {
   static const List<Widget> _screens = [
     CatalogScreen(),
     FavoriteScreen(),
-    ProfileScreen(),
+    ShelfScreen(),
   ];
 
   @override
@@ -60,9 +60,9 @@ class MainScreen extends StatelessWidget {
               label: 'Favorit',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.info_outline),
-              activeIcon: Icon(Icons.info),
-              label: 'Tentang',
+              icon: Icon(Icons.collections_bookmark_outlined),
+              activeIcon: Icon(Icons.collections_bookmark),
+              label: 'Rak Saya',
             ),
           ],
         ),

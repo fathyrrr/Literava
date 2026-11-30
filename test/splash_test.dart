@@ -38,6 +38,6 @@ void main() {
     // Now on MainScreen
     expect(find.text('Katalog'), findsOneWidget);
     expect(find.text('Favorit'), findsOneWidget);
-    expect(find.text('Tentang'), findsOneWidget);
+    expect(find.text('Rak Saya'), findsOneWidget);
   });
 }

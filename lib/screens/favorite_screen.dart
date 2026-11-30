@@ -5,6 +5,7 @@ import '../core/theme/app_colors.dart';
 import '../providers/library_provider.dart';
 import '../widgets/book_cover_image.dart';
 import 'book_detail_screen.dart';
+import 'profile_screen.dart';
 
 class FavoriteScreen extends StatelessWidget {
   const FavoriteScreen({super.key});
@@ -27,6 +28,21 @@ class FavoriteScreen extends StatelessWidget {
             color: AppColors.onSurface,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.info_outline,
+              color: AppColors.primary,
+            ),
+            tooltip: 'Tentang Aplikasi & Profil',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ProfileScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: favorites.isEmpty
           ? Center(

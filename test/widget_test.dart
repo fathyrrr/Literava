@@ -30,6 +30,6 @@ void main() {
     expect(find.text('LITERAVA'), findsOneWidget);
     expect(find.text('Katalog'), findsOneWidget);
     expect(find.text('Favorit'), findsOneWidget);
-    expect(find.text('Tentang'), findsOneWidget);
+    expect(find.text('Rak Saya'), findsOneWidget);
   });
 }

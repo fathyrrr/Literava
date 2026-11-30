@@ -7,6 +7,7 @@ import '../providers/library_provider.dart';
 import '../services/library_service.dart';
 import '../widgets/book_cover_image.dart';
 import 'book_detail_screen.dart';
+import 'profile_screen.dart';
 
 class CatalogScreen extends StatelessWidget {
   const CatalogScreen({super.key});
@@ -87,21 +88,42 @@ class CatalogScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryContainer,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.outlineVariant),
-                          ),
-                          child: Text(
-                            '${books.length} Buku',
-                            style: GoogleFonts.manrope(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.onPrimaryFixed,
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryContainer,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: AppColors.outlineVariant),
+                              ),
+                              child: Text(
+                                '${books.length} Buku',
+                                style: GoogleFonts.manrope(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.onPrimaryFixed,
+                                ),
+                              ),
                             ),
-                          ),
+                            const SizedBox(width: 4),
+                            IconButton(
+                              icon: const Icon(
+                                Icons.info_outline,
+                                color: AppColors.primary,
+                                size: 22,
+                              ),
+                              tooltip: 'Tentang Aplikasi & Profil',
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const ProfileScreen(),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         ),
                       ],
                     ),

@@ -12,7 +12,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Literava full navigation test between tabs and reading screen',
+  testWidgets('Literava full navigation test between tabs, shelf, and reading screen',
       (WidgetTester tester) async {
     // Set viewport tinggi agar muat di test runner
     tester.view.physicalSize = const Size(1080, 2200);
@@ -41,31 +41,45 @@ void main() {
     // 1. Verify Katalog Tab
     expect(find.text('LITERAVA'), findsOneWidget);
 
-    // 2. Navigate to Favorit Tab
+    // 2. Open Info Button to verify Tentang Screen
+    final infoButtonFinder = find.byIcon(Icons.info_outline);
+    expect(infoButtonFinder, findsOneWidget);
+    await tester.tap(infoButtonFinder);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tentang Aplikasi'), findsOneWidget);
+    expect(find.text('Muhamad Fathir'), findsOneWidget);
+
+    // Pop back to MainScreen
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    // 3. Navigate to Favorit Tab
     await tester.tap(find.text('Favorit'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Buku Favorit'), findsOneWidget);
 
-    // 3. Navigate to Tentang Tab
-    await tester.tap(find.text('Tentang'));
+    // 4. Navigate to Rak Saya Tab
+    await tester.tap(find.text('Rak Saya'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Tentang Aplikasi'), findsOneWidget);
-    expect(find.text('Proyek Pemrograman Mobile'), findsOneWidget);
+    expect(find.text('RAK SAYA'), findsOneWidget);
+    expect(find.text('Sedang Dibaca'), findsWidgets);
 
-    // 4. Return to Katalog Tab
+    // 5. Return to Katalog Tab
     await tester.tap(find.text('Katalog'));
     await tester.pump(const Duration(milliseconds: 300));
 
-    // 5. Tap first book to open Detail Screen
+    // 6. Tap first book to open Detail Screen
     final firstBookFinder = find.text('The Adventures of Sherlock Holmes');
     expect(firstBookFinder, findsOneWidget);
     await tester.tap(firstBookFinder);
     await tester.pumpAndSettle();
 
     expect(find.text('Detail Buku'), findsOneWidget);
+    expect(find.text('STATUS MEMBACA'), findsOneWidget);
     expect(find.text('BACA BUKU SEKARANG'), findsOneWidget);
 
-    // 6. Tap Baca Buku Sekarang to open Reading Screen
+    // 7. Tap Baca Buku Sekarang to open Reading Screen
     await tester.tap(find.text('BACA BUKU SEKARANG'));
     await tester.pumpAndSettle();
 

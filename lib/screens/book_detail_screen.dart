@@ -16,6 +16,7 @@ class BookDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<LibraryProvider>();
     final isFav = provider.isFavorite(book.id);
+    final currentStatus = provider.getBookStatus(book.id);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -151,7 +152,145 @@ class BookDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
+
+            // Pengatur Status Membaca (Rak Saya)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0x33D8D0C8)),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x06000000),
+                    blurRadius: 6,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: LibraryProvider.getStatusColor(currentStatus).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      LibraryProvider.getStatusIcon(currentStatus),
+                      size: 20,
+                      color: LibraryProvider.getStatusColor(currentStatus),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'STATUS MEMBACA',
+                          style: GoogleFonts.manrope(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.0,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          LibraryProvider.getStatusLabel(currentStatus),
+                          style: GoogleFonts.manrope(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: LibraryProvider.getStatusColor(currentStatus),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuButton<String>(
+                    tooltip: 'Ubah Status Membaca',
+                    onSelected: (newStatus) {
+                      if (newStatus == 'remove') {
+                        provider.setBookStatus(book.id, null);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Buku dihapus dari rak membaca',
+                              style: GoogleFonts.manrope(fontSize: 13),
+                            ),
+                            duration: const Duration(seconds: 1),
+                            backgroundColor: AppColors.primary,
+                          ),
+                        );
+                      } else {
+                        provider.setBookStatus(book.id, newStatus);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Status diubah menjadi "${LibraryProvider.getStatusLabel(newStatus)}"',
+                              style: GoogleFonts.manrope(fontSize: 13),
+                            ),
+                            duration: const Duration(seconds: 1),
+                            backgroundColor: AppColors.primary,
+                          ),
+                        );
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(
+                        value: LibraryProvider.statusReading,
+                        child: Text('📖 Sedang Dibaca'),
+                      ),
+                      const PopupMenuItem(
+                        value: LibraryProvider.statusWantToRead,
+                        child: Text('📌 Ingin Dibaca'),
+                      ),
+                      const PopupMenuItem(
+                        value: LibraryProvider.statusFinished,
+                        child: Text('✅ Selesai Dibaca'),
+                      ),
+                      const PopupMenuDivider(),
+                      const PopupMenuItem(
+                        value: 'remove',
+                        child: Text(
+                          '❌ Hapus dari Rak',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: const Color(0x33D8D0C8)),
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            'Ubah',
+                            style: GoogleFonts.manrope(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.arrow_drop_down,
+                            size: 18,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
 
             // Kartu Sinopsis
             Container(
